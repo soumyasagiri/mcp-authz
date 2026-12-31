@@ -14,7 +14,7 @@ services:
   #          export_all_data (blocked), code_execute (blocked)
   mcp-server:
     build:
-      context: .
+      context: ..
       dockerfile: docker/Dockerfile.server
     healthcheck:
       test: ["CMD", "wget", "-q", "-O-", "http://localhost:8080/health"]
@@ -27,13 +27,13 @@ services:
   # Intercepts every tools/call and runs three checks before forwarding.
   mcp-authz:
     build:
-      context: .
+      context: ..
       dockerfile: docker/Dockerfile.proxy
     ports:
       - "9000:9000"      # Expose proxy so you can also test with curl
     environment:
       UPSTREAM_MCP_URL: "http://mcp-server:8080"
-      PUBLIC_KEY_PATH: "/shared/demo_public_key.pem"
+      DEMO_MODE: "true"   # trusts a public demo key; never use in production
       MAX_DELEGATION_DEPTH: "3"
       ANOMALY_WINDOW_SECS: "3600"
       ANOMALY_BLOCK_THRESHOLD: "0.85"
@@ -49,7 +49,7 @@ services:
   # Watch this container's logs for the full demo output.
   agent:
     build:
-      context: .
+      context: ..
       dockerfile: docker/Dockerfile.agent
     environment:
       PROXY_URL: "http://mcp-authz:9000/mcp"
