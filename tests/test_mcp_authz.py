@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Soumya Sagiri
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/soumyasagiri/mcp-authz
 import pytest, time, jwt
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives import serialization
