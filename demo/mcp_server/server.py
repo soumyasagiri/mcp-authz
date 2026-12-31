@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Soumya Sagiri
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/soumyasagiri/mcp-authz
 """
 Demo MCP Server: Financial Assistant
 Exposes financial tools that an AI agent might call.

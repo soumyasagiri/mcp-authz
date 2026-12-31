@@ -13,7 +13,7 @@ services:
       - "9000:9000"
     environment:
       UPSTREAM_MCP_URL: "http://mcp-server:8080"
-      PUBLIC_KEY_PATH: "/shared/demo_public_key.pem"
+      DEMO_MODE: "true"   # trusts a public demo key; never use in production
       MAX_DELEGATION_DEPTH: "3"
       ANOMALY_WINDOW_SECS: "3600"
       LOG_LEVEL: "INFO"
