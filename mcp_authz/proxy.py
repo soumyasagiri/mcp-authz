@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Soumya Sagiri
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/soumyasagiri/mcp-authz
 from __future__ import annotations
 import asyncio, json, logging, time, uuid, collections
 from dataclasses import dataclass, field
@@ -248,8 +251,10 @@ async def run_proxy_server(proxy, upstream_url, host="0.0.0.0", port=9000):
 
         async with ClientSession(timeout=ClientTimeout(total=30)) as s:
             try:
-                async with s.post(upstream_url, json=body,
-                                  headers=dict(request.headers)) as resp:
+                # The body is re-serialized, so the client's length and host no longer apply.
+                headers = {k: v for k, v in request.headers.items()
+                           if k.lower() not in ("host", "content-length", "transfer-encoding")}
+                async with s.post(upstream_url, json=body, headers=headers) as resp:
                     return web.Response(status=resp.status,
                                         text=await resp.text(),
                                         content_type="application/json")

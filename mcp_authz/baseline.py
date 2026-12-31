@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Soumya Sagiri
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/soumyasagiri/mcp-authz
 from __future__ import annotations
 import math, time, threading, logging
 from collections import defaultdict, deque, Counter

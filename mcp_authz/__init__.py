@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Soumya Sagiri
+# SPDX-License-Identifier: MIT
+# Source: https://github.com/soumyasagiri/mcp-authz
 from .delegation import (
     DelegationChainValidator, DelegationChain, DelegationLink,
     DelegationError, AttenuationViolation, TokenExpiredError, ReplayAttackError,
