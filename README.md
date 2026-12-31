@@ -53,10 +53,8 @@ SCENARIO 3: Sub-agent tries to claim permissions it was never granted
            granted by delegating principal
 
 SCENARIO 4: Stolen credential doing bulk enumeration
-  -> account_search x60 rapid calls
-  Call 1:  allowed  (score: 0.021)
-  Call 10: allowed  (score: 0.340)
-  Call 23: BLOCKED  (score: 0.912) Anomaly detected
+  -> account_search, repeated rapidly
+  BLOCKED  [RATE_LIMITED] Rate limit exceeded for source
 ```
 
 ---
@@ -131,12 +129,14 @@ Three enforcement layers. Every tool call goes through all three before reaching
 
 **Option 1: Docker proxy (zero code changes, recommended)**
 
-Add to your docker-compose. Change your agent to point at port 9000 instead of directly at your MCP server. That is the only change.
+Clone this repository next to your `docker-compose.yml`, then add the service below. Change your agent to point at port 9000 instead of directly at your MCP server. That is the only change.
 
 ```yaml
 services:
   mcp-authz:
-    image: ghcr.io/soumyasagiri/mcp-authz:latest
+    build:
+      context: ./mcp-authz
+      dockerfile: docker/Dockerfile.proxy
     ports:
       - "9000:9000"
     environment:
@@ -151,8 +151,10 @@ services:
 **Option 2: Python library**
 
 ```bash
-pip install mcp-authz
+pip install "git+https://github.com/soumyasagiri/mcp-authz"
 ```
+
+> Do not run `pip install mcp-authz`. That name on PyPI belongs to a different project.
 
 ```python
 from mcp_authz import (
@@ -257,6 +259,7 @@ If your agent can do something that matters, you need an authorization layer in 
 | `PUBLIC_KEY_PATH` | optional | RSA public key file, alternative to JWKS |
 | `MAX_DELEGATION_DEPTH` | 3 | Maximum delegation chain length |
 | `ANOMALY_BLOCK_THRESHOLD` | 0.9 | Anomaly score at which calls are blocked |
+| `DEMO_MODE` | false | Trusts the public demo key. For the bundled demo only |
 | `LOG_LEVEL` | INFO | Logging verbosity |
 
 Authorization log available at `http://your-proxy:9000/audit`.
@@ -291,7 +294,7 @@ It does not replace access controls on your MCP server. It is a layer in front.
 ```bash
 pip install -e ".[dev]"
 pytest tests/ -v
-# 21 passed in 0.97s
+# 26 passed
 ```
 
 ---
@@ -312,6 +315,16 @@ pytest tests/ -v
 - [SPIFFE/SPIRE](https://spiffe.io)
 - [Identity Management for Agentic AI, arXiv:2510.25819](https://arxiv.org/abs/2510.25819)
 - [MCP Specification](https://spec.modelcontextprotocol.io)
+
+---
+
+## Credit and reuse
+
+Created by [Soumya Sagiri](https://github.com/soumyasagiri).
+
+You may use, change, and share this work under the MIT License. Every copy or substantial portion must keep the copyright notice and license text in [`LICENSE`](LICENSE).
+
+If you use this in a product, paper, or talk, please cite it using [`CITATION.cff`](CITATION.cff).
 
 ---
 
